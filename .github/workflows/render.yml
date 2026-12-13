@@ -1,0 +1,32 @@
+name: Render Toyota Chaser TikTok edit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/**'
+      - 'scripts/render.py'
+      - '.github/workflows/render.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow
+      - name: Render 1080p vertical edit
+        run: python scripts/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toyota-chaser-jzx100-tiktok
+          path: build/toyota-chaser-jzx100-tiktok.mp4
+          if-no-files-found: error
+          retention-days: 14
