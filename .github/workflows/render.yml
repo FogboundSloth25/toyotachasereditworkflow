@@ -1,32 +1,35 @@
-name: Render Toyota Chaser TikTok edit
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'assets/**'
-      - 'scripts/render.py'
-      - '.github/workflows/render.yml'
+name: Midnight Chaser 3D
+on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies
+      - name: Install Mesa, FFmpeg and Python packages
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python -m pip install Pillow
-      - name: Render 1080p vertical edit
-        run: python scripts/render.py
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core libegl-mesa0 libgl1-mesa-dri
+          pip install numpy==2.2.6 moderngl==5.12.0 Pillow==11.2.1 opencv-python-headless==4.11.0.86
+      - name: Render and check video
+        run: |
+          python -u scripts/render.py
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames build/Chaser100.mp4
+          ffmpeg -v error -xerror -i build/Chaser100.mp4 -f null -
       - uses: actions/upload-artifact@v4
         with:
-          name: toyota-chaser-jzx100-tiktok
-          path: build/toyota-chaser-jzx100-tiktok.mp4
+          name: Chaser100
+          path: |
+            build/Chaser100.mp4
+            build/check.jpg
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
