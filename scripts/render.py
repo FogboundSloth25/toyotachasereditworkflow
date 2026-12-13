@@ -69,7 +69,8 @@ def layer(text,size,spacing):
  return np.asarray(a)
 labels=[layer(*x) for x in [('TOYOTA',34,16),('CHASER',165,-8),('JZX100   /   TOURER V',33,6),('1JZ-GTE',77,-2),('HAVAL',45,7),('GEELY',45,7),('КАК НОВЫЙ.',105,-3)]]
 def label(a,i,y,alpha,c=(249,244,253)):
- l=labels[i];b=a[y:y+len(l)];mask=(l*(clamp(alpha)/255.)).astype('f4')[:,:,None];b[:]=b*(1-mask)+mask*np.float32(c)
+ l=labels[i];b=a[y:y+len(l)];mask=(l*(clamp(alpha)/255.)).astype('f4')[:,:,None];shadow=cv2.GaussianBlur(cv2.dilate(l,np.ones((9,9),np.uint8)),(17,17),4)
+ b[:]=b*(1-shadow[:,:,None]*(.82*clamp(alpha)/255.))*(1-mask)+mask*np.float32(c)
 
 def project(vp,P):
  p=vp@[*P,1.];return (int(w*.5*(1+p[0]/p[3])),int(h*.5*(1-p[1]/p[3]))) if p[3]>.1 else (-4000,-4000)
@@ -109,7 +110,7 @@ def frame(t):
  small=cv2.resize(im,(270,480),interpolation=cv2.INTER_AREA);br=cv2.subtract(small,(148,148,148,0));glow=cv2.GaussianBlur(br,(0,0),5)
  im=cv2.addWeighted(im,1,cv2.resize(glow,(w,h)),.79,0)
  flash=max(shake**5,exp(-abs(t-.97)*24)*.54);im=cv2.convertScaleAbs(im,alpha=1-.63*flash,beta=200*flash)
- if t<.95:label(im,3,405,clamp(t*12)*clamp((.95-t)*9))
+ if t<.95:label(im,3,264,clamp(t*12)*clamp((.95-t)*9))
  if .95<=t<2.22:
   alpha=min((t-.95)*12,(2.22-t)*10);label(im,0,309,alpha);label(im,1,344,alpha);label(im,2,562,alpha)
  if -.94<a<-.04:label(im,3+kind,318,min((a+.94)*11,(-.04-a)*11))
@@ -118,8 +119,8 @@ def frame(t):
  if t>18.98:im=cv2.convertScaleAbs(im,alpha=clamp((19.37-t)/.39))
  return im
 
-mix();n=round(19.3745*fps)
-cmd=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-s','1080x1920','-pix_fmt','rgb24','-r',str(fps),'-i','-','-i','build/mix.wav','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','build/Chaser100.mp4']
+mix();n=int(19.3745*fps+.99)
+cmd=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-s','1080x1920','-pix_fmt','rgb24','-r',str(fps),'-i','-','-i','build/mix.wav','-c:v','libx264','-preset','fast','-crf','19','-maxrate','13M','-bufsize','23M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','build/Chaser100.mp4']
 p=subprocess.Popen(cmd,stdin=subprocess.PIPE);thumbs=[]
 for i in range(n):
  im=frame(i/fps);p.stdin.write(im.tobytes())

@@ -16,7 +16,7 @@ void main(){
  vec3 env=mix(blue,pink,.5+.5*r.x)*(.14+.37*abs(r.x)+.28*strip);
  env+=vec3(.76,.89,1.)*smoothstep(.67,.68,r.z)*(.45+.45*strip);
  env+=pink*.77*exp(-55.*abs(r.z-.14));
- vec3 paint=base*(vec3(.48,.54,.69)+max(0.,n.z)*.29+max(0.,dot(n,normalize(vec3(-.6,.5,1.))))*.24);
+ vec3 paint=base*(vec3(.48,.54,.69)+max(0.,n.z)*.205+max(0.,dot(n,normalize(vec3(-.6,.5,1.))))*.24);
  paint+=base*(blue*max(0.,-n.x)+pink*max(0.,n.x))*.52;
  vec3 c=paint*.73;
  if(mat>.5)c=env*.91+base*.31;
@@ -56,8 +56,8 @@ vec3 skyline(vec3 d){
 void main(){vec4 q=inv*vec4(uv*2.-1.,1.,1.);vec3 d=normalize(q.xyz/q.w-eye);vec3 col;
  if(d.z>=-.0001)col=skyline(d);else{
   float dist=-eye.z/d.z;vec2 p=eye.xy+d.xy*dist;vec2 u=p+vec2(0,travel);
-  float grit=hash(floor(u*vec2(115.,38.)));float glint=hash(floor(u*vec2(2.7,25.)));
-  col=vec3(.049,.057,.116)+grit*.045+vec3(.14,.044,.083)*glint*max(0.,.95-abs(d.z));
+  float grit=hash(floor(u*vec2(95.,16.)));float glint=hash(floor(u*vec2(2.7,25.)));
+  col=vec3(.049,.057,.116)+grit*.016+vec3(.078,.033,.063)*glint*max(0.,.95-abs(d.z));
   col+=vec3(.14,.064,.078)*exp(-abs(p.x)*.77)*(.56+glint);
   float side=abs(p.x);
   col+=mix(vec3(.08,.48,1.),vec3(1.,.046,.18),step(0.,p.x))*exp(-abs(side-5.3)*.63)*(.24+.42*glint);

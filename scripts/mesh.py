@@ -66,7 +66,7 @@ def body(kind):
   for y in (-.94,-.22,.917):s.line([(k*.895,y,belt-.11),(k*.894,y,.391),(k*.873,y-.025,.218)],.0055,T)
   for y in (-.802,-.09):
    s.box(k*.895,y,belt-.175,.013,.172,.042,T);s.box(k*.905,y,belt-.167,.018,.15,.024,C,1)
-  s.line([(k*.657,y,section(y)[1]+.021) for y in (1.02,1.8,2.28)],.006,T)
+  s.line([(k*.657,y,section(y)[1]+.016) for y in (1.02,1.8,2.28)],.003,0x636585)
  z=belt+.49;outline=[(-1.7 if hero else -2.13,belt-.015,.84),(-1.04 if hero else -1.75,z-.06,.69),(-.86 if hero else -1.48,z,.677),(-.3,z+.028,.677),(.26,z+.009,.677),(.415,z-.038,.693),(1.155,belt-.019,.84)]
  for k in (-1,1):
   edge=[(k*w,y,b) for y,b,w in outline];bottom=[(k*.842,y,belt-.036) for y,b,w in outline]
@@ -106,7 +106,7 @@ def body(kind):
   y=k*2.438;s.box(0,y,.415,.388,.026,.178,W)
   for i,code in enumerate(('bc','abcdef','abcdef')):
    for letter,(x,v,w,h) in zip('abcdef',[(0,.043,.049,.01),(.024,.023,.011,.047),(.024,-.023,.011,.047),(0,-.043,.049,.01),(-.024,-.023,.011,.047),(-.024,.023,.011,.047)]):
-    if letter in code:s.box(k*((i-1)*.09+x),y+k*.016,.401+v,w,.009,h,B)
+    if letter in code:s.box(-k*((i-1)*.09+x),y+k*.016,.401+v,w,.009,h,B)
  if hero:
   s.box(0,-2.155,belt+.169,1.587,.24,.054,col,2,.052);s.box(0,-2.28,belt+.163,.601,.013,.02,R,6)
   for r,y,c in [(.077,-2.49,C),(.06,-2.496,B)]:s.tube((.581,-2.32,.169),(.581,y,.169),r,c,1,20)
