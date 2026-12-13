@@ -6,7 +6,7 @@ import moderngl as gl,cv2,os,subprocess
 from math import tan,exp
 os.makedirs('build',exist_ok=True);cv2.setNumThreads(2)
 w,h,fps=1080,1920,30
-ctx=gl.create_standalone_context(backend='egl',require=330)
+ctx=gl.create_standalone_context(backend='egl',libegl='libEGL.so.1',libgl='libGL.so.1',require=330)
 print(ctx.info['GL_RENDERER'],flush=True)
 fb=ctx.simple_framebuffer((w,h),components=3);fb.use()
 prog=ctx.program(vertex_shader=VERT,fragment_shader=FRAG)

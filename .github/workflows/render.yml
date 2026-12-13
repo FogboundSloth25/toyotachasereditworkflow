@@ -11,14 +11,14 @@ jobs:
       EGL_PLATFORM: surfaceless
       OPENBLAS_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install Mesa, FFmpeg and Python packages
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core libegl-mesa0 libgl1-mesa-dri
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core libegl1 libegl-dev libgl-dev libegl-mesa0 libgl1-mesa-dri
           pip install numpy==2.2.6 moderngl==5.12.0 Pillow==11.2.1 opencv-python-headless==4.11.0.86
       - name: Render and check video
         run: |
